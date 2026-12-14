@@ -1,4 +1,7 @@
 from passenger import register_passenger
+from flights import search_flights
+
+
 
 
 def main_menu():
@@ -19,6 +22,8 @@ def main_menu():
             
         elif choice == '2':
             print("Flight search selected.")
+            search_flights()
+            
             
         elif choice == '3':
             print("Flight booking selected.")
