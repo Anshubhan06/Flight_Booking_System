@@ -1,5 +1,8 @@
 from passenger import register_passenger
 from flights import search_flights
+from bookings import book_flight
+from booking_history import view_booking_history
+from cancel_booking import cancel_booking
 
 
 
@@ -27,12 +30,15 @@ def main_menu():
             
         elif choice == '3':
             print("Flight booking selected.")
+            book_flight()
             
         elif choice == '4':
             print("Booking cancellation selected.")
+            cancel_booking()
             
         elif choice == '5':
             print("Viewing booking history selected.")
+            view_booking_history()
             
         elif choice == '6':
             print("thank You for using our system.")
