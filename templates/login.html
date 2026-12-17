@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SkyBook</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .login-container label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .login-container button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .login-container button:hover {
+            background: #444;
+        }
+
+        .login-message {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #e8f4fd;
+            color: #155724;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-footer a {
+            color: #222;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="login-container">
+
+        <h1>Welcome Back!</h1>
+
+        <p class="login-description">
+            Login to your SkyBook account.
+        </p>
+
+        {% if message %}
+            <div class="login-message">
+                {{ message }}
+            </div>
+        {% endif %}
+
+
+        {% if otp_sent %}
+
+            <form action="{{ url_for('verify_login') }}" method="POST">
+
+                <input
+                    type="hidden"
+                    name="login_token"
+                    value="{{ login_token }}"
+                >
+
+                <label for="otp">Enter Email OTP</label>
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    placeholder="Enter the OTP sent to your email"
+                    required
+                    autocomplete="one-time-code"
+                >
+
+                <button type="submit">
+                    Verify OTP & Login
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <label for="email">Registered Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    required
+                    autocomplete="email"
+                >
+
+                <button type="submit">
+                    Send Login OTP
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <div class="login-footer">
+
+            <p>
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Register here</a>
+            </p>
+
+            <p>
+                <a href="{{ url_for('home') }}">Back to Home</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

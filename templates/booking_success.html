@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Successful | SkyBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <section class="registration-section success-section">
+
+        <h1>Booking Successful!</h1>
+
+        <p class="success-message">
+            Your flight has been booked successfully.
+        </p>
+
+        <div class="flight-card">
+
+            <h2>Booking Confirmation</h2>
+
+            <p><strong>Passenger:</strong> {{ booking.passenger_name }}</p>
+
+            <p><strong>Flight:</strong> {{ booking.flight_number }}</p>
+
+            <p><strong>Route:</strong>
+                {{ booking.source }} to {{ booking.destination }}
+            </p>
+
+            <p><strong>Departure:</strong> {{ booking.departure_time }}</p>
+
+            <p><strong>Arrival:</strong> {{ booking.arrival_time }}</p>
+
+            <p><strong>Seats Booked:</strong> {{ booking.seats_booked }}</p>
+
+            <p><strong>Total Amount:</strong> ₹{{ booking.total_amount }}</p>
+
+            <p><strong>Booking Reference:</strong></p>
+            <p>{{ booking.booking_reference }}</p>
+
+        </div>
+
+        <a href="{{ url_for('home') }}" class="home-btn">
+            Back to Home
+        </a>
+
+    </section>
+
+</body>
+</html>

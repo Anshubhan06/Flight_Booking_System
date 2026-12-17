@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Flights | SkyBook</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <section class="registration-section">
+
+        <h1>Available Flights</h1>
+
+        <p>
+            Flights from <strong>{{ source }}</strong>
+            to <strong>{{ destination }}</strong>
+        </p>
+
+        <p>Travel Date: {{ departure_date }}</p>
+
+        {% if flights %}
+
+            {% for flight in flights %}
+
+                <div class="flight-card">
+
+                    <h2>{{ flight.flight_number }}</h2>
+
+                    <p>
+                        <strong>From:</strong> {{ flight.source }}
+                    </p>
+
+                    <p>
+                        <strong>To:</strong> {{ flight.destination }}
+                    </p>
+
+                    <p>
+                        <strong>Departure:</strong>
+                        {{ flight.departure_time }}
+                    </p>
+
+                    <p>
+                        <strong>Arrival:</strong>
+                        {{ flight.arrival_time }}
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ flight.price }}
+                    </p>
+
+                    <p>
+                        <strong>Available Seats:</strong>
+                        {{ flight.available_seats }}
+                    </p>
+
+                    <form action="{{ url_for('booking_page') }}" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="flight_id"
+                            value="{{ flight.flight_id }}"
+                        >
+
+                        <button type="submit">
+                            Book This Flight
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="form-message">
+                No flights available for this route and date.
+            </p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{{ url_for('home') }}" class="home-btn">
+            Search Another Flight
+        </a>
+
+    </section>
+
+</body>
+</html>

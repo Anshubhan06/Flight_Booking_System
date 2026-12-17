@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyBook | Flight Booking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="logo">SkyBook<span>.</span></div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+
+            <a href="#">Contact</a>
+
+            {% if session.get('passenger_name') %}
+
+                <span class="user-greeting">
+                    Welcome, {{ session.get('passenger_name') }}
+                </span>
+
+                <a href="/logout" class="login-btn">Logout</a>
+
+            {% else %}
+
+                <a href="{{ url_for('register') }}">Register</a>
+
+                <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">YOUR JOURNEY STARTS HERE</p>
+
+            <h1>
+                Explore the world.<br>
+                We'll take you there.
+            </h1>
+
+            <p class="description">
+                Find your next destination and book your journey
+                with a simple and reliable flight booking experience.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FLIGHT SEARCH SECTION -->
+    <section class="search-section">
+
+        <h2>Find Your Flight</h2>
+
+        <p>Search for available flights and plan your journey.</p>
+
+        <form class="search-form"
+              action="{{ url_for('search') }}"
+              method="POST">
+
+            <div class="form-group">
+
+                <label>From</label>
+
+                <input
+                    type="text"
+                    name="source"
+                    placeholder="Departure city"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>To</label>
+
+                <input
+                    type="text"
+                    name="destination"
+                    placeholder="Arrival city"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Departure Date</label>
+
+                <input
+                    type="date"
+                    name="date"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">Search Flights</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 SkyBook. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>

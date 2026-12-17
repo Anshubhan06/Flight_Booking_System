@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172554;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #e99b38;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 15px;
+}
+
+.login-btn {
+    background: #142b55;
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 7px;
+}
+
+.hero {
+    min-height: 390px;
+    background: linear-gradient(110deg, #10264b, #24558b);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #f5b95c;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #d8e4f5;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.search-section {
+    background: white;
+    max-width: 1100px;
+    margin: -45px auto 60px;
+    padding: 35px;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.search-section h2 {
+    margin-bottom: 8px;
+}
+
+.search-section p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.search-form button {
+    background: #e99b38;
+    color: #172554;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #d88a25;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 850px) {
+    .search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 7%;
+    }
+
+    .search-section {
+        margin: 20px 12px;
+    }
+}
+
+.flight-card {
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 20px;
+    background: #f8fafc;
+}
+
+.flight-card h3 {
+    color: #142b55;
+    margin-bottom: 12px;
+}
+
+.flight-card p {
+    margin: 9px 0;
+    color: #334155;
+}
+
+.registration-section {
+    max-width: 600px;
+    margin: 60px auto;
+}
+
+.registration-section .form-group {
+    margin-bottom: 20px;
+}
+
+.registration-section form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.form-message {
+    background: #fff1f0;
+    color: #b42318;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.registration-section {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 40px;
+}
+
+.registration-section h2 {
+    margin-bottom: 12px;
+}
+
+.registration-section > p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.registration-section .form-group {
+    margin-bottom: 22px;
+}
+
+.registration-section .form-group input {
+    width: 100%;
+}
+
+.registration-section form button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.form-message {
+    background: #fff1f0;
+    color: #b42318;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.success-message {
+    text-align: center;
+    background: #e8f7ed;
+    padding: 30px 20px;
+    border-radius: 10px;
+    color: #176b36;
+}
+
+.success-message h2 {
+    margin-bottom: 15px;
+}
+
+.success-message p {
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.home-btn {
+    display: inline-block;
+    background: #142b55;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-btn:hover {
+    background: #244879;
+}

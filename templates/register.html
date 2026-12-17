@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Passenger Registration | SkyBook</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">SkyBook<span>.</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Registration Section -->
+    <section class="search-section registration-section">
+
+        {% if registered %}
+
+            <!-- SUCCESS STATE -->
+
+            <div class="success-message">
+
+                <h2>Registration Successful!</h2>
+
+                <p>
+                    {{ message or "You have successfully registered with SkyBook!" }}
+                </p>
+
+                <a href="/" class="home-btn">
+                    Return to Home
+                </a>
+
+            </div>
+
+
+        {% elif otp_sent %}
+
+            <!-- OTP VERIFICATION STATE -->
+
+            <h2>Verify Your Email</h2>
+
+            <p>
+                We have sent a verification OTP to your email address.
+                Please enter it below to complete registration.
+            </p>
+
+            {% if message %}
+                <p class="form-message">{{ message }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('verify_registration') }}"
+                  method="POST">
+
+                <input type="hidden"
+                       name="registration_token"
+                       value="{{ registration_token }}">
+
+                <div class="form-group">
+
+                    <label>Verification OTP</label>
+
+                    <input
+                        type="text"
+                        name="otp"
+                        placeholder="Enter 6-digit OTP"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit">
+                    Verify OTP
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+            <!-- REGISTRATION FORM STATE -->
+
+            <h2>Passenger Registration</h2>
+
+            <p>
+                Create your passenger account to continue booking.
+            </p>
+
+            {% if message %}
+                <p class="form-message">{{ message }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('register') }}"
+                  method="POST">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        maxlength="15"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    Send Verification OTP
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SkyBook. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
